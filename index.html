@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiveClipper — Clip YouTube Live Streams on Android</title>
+  <meta name="description" content="Download only the moments you need from hours-long YouTube live streams, straight on Android. Built for Shorts creators." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%23E53935'/%3E%3Cpath fill='%23FFF' d='M47 40 L66 54 L47 68 Z'/%3E%3Cpath fill='%23FFF' d='M34 36 h8 v4 h-4 v28 h4 v4 h-8 Z'/%3E%3Cpath fill='%23FFF' d='M74 36 h-8 v4 h4 v28 h-4 v4 h8 Z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0D0F14;
+      --surface: #161922;
+      --surface-2: #1E2230;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #F5F7FA;
+      --muted: #9AA3B2;
+      --accent: #E53935;
+      --accent-hover: #F04844;
+      --accent-soft: rgba(229, 57, 53, 0.16);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(13, 15, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--accent);
+      display: grid; place-items: center;
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn-sm {
+      padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.85rem;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
+    }
+    .btn-sm:hover { border-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px; text-align: center;
+      background: radial-gradient(60% 50% at 50% 0%, rgba(229, 57, 53, 0.14), transparent 70%);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.12;
+      max-width: 720px; margin: 0 auto 16px;
+    }
+    .hero p {
+      color: var(--muted); font-size: 1.05rem; max-width: 560px; margin: 0 auto 30px;
+    }
+    .cta-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 26px; border-radius: 14px; font-weight: 700; font-size: 1rem;
+      background: var(--accent); color: #fff; border: none; cursor: pointer;
+      box-shadow: 0 12px 30px rgba(229, 57, 53, 0.28); transition: 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 15px 22px; border-radius: 14px; font-weight: 600; font-size: 0.95rem;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      cursor: pointer; transition: 0.15s;
+    }
+    .btn-secondary:hover { background: var(--surface-2); }
+    .sub-meta { font-size: 0.82rem; color: var(--muted); }
+
+    /* Expandable Architecture & Checksums */
+    .arch-card {
+      max-width: 720px; margin: 28px auto 0; text-align: left;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden;
+    }
+    .arch-card summary {
+      padding: 16px 20px; cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between;
+      font-weight: 600; font-size: 0.92rem; color: var(--text);
+    }
+    .arch-card summary::-webkit-details-marker { display: none; }
+    .arch-card summary span { color: var(--muted); font-weight: 500; font-size: 0.82rem; }
+    .arch-list { border-top: 1px solid var(--border); padding: 12px 16px; display: grid; gap: 10px; }
+    .arch-row {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .arch-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .arch-name { font-weight: 700; font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
+    .badge-rec {
+      font-size: 0.7rem; padding: 2px 7px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-weight: 700;
+    }
+    .arch-desc { font-size: 0.8rem; color: var(--muted); }
+    .hash-row {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(0,0,0,0.28); padding: 6px 10px; border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem; color: var(--muted);
+    }
+    .hash-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .copy-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 4px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; text-align: center; }
+    .section-sub { color: var(--muted); font-size: 0.95rem; text-align: center; margin-bottom: 28px; }
+
+    /* Steps */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px;
+    }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent);
+      font-weight: 800; font-size: 0.9rem; display: grid; place-items: center;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Free vs Pro */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .tier-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .tier-badge {
+      font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--green-soft); color: var(--green);
+    }
+    .tier-badge.pro { background: var(--amber-soft); color: var(--amber); }
+    .feat-list { list-style: none; display: grid; gap: 10px; font-size: 0.9rem; color: var(--muted); }
+    .feat-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .feat-list svg { flex-shrink: 0; margin-top: 3px; }
+
+    /* Support Banner */
+    .donate-box {
+      background: linear-gradient(135deg, rgba(229, 57, 53, 0.14), rgba(22, 25, 34, 0.95));
+      border: 1px solid rgba(229, 57, 53, 0.28);
+      border-radius: 22px; padding: 32px 24px; text-align: center;
+    }
+    .donate-box h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+    .donate-box p { color: var(--muted); max-width: 520px; margin: 0 auto 22px; font-size: 0.94rem; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0;
+      text-align: center; font-size: 0.82rem; color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links .hide-sm { display: none; }
+      .hero { padding: 44px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+        </span>
+        LiveClipper
+      </a>
+      <nav class="nav-links">
+        <a href="#install" class="hide-sm">Install</a>
+        <a href="#features" class="hide-sm">Features</a>
+        <!-- PLACEHOLDER PAYSTACK LINK: replace href with your live Paystack payment page URL -->
+        <a href="https://paystack.shop/pay/liveclipper" target="_blank" rel="noopener" class="btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Donate
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill"><span class="dot"></span> v1.2.2 · Signed Android APK · Free</div>
+        <h1>Clip moments from long YouTube streams, right on your phone.</h1>
+        <p>
+          Skip downloading 10-hour VODs. Preview the stream, pick your exact range, and let LiveClipper save the clip in the background — ready for Shorts and CapCut.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="https://github.com/Khandid-Purple/LiveClipper-web/releases/download/v1.2.2/LiveClipper-v1.2.2-arm64-v8a.apk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+            Download for Android (arm64-v8a · 53 MB)
+          </a>
+          <a class="btn-secondary" href="https://github.com/Khandid-Purple/LiveClipper-web/releases/tag/v1.2.2" target="_blank" rel="noopener">
+            Release Notes
+          </a>
+        </div>
+        <div class="sub-meta">Android 8.0+ · Runs 100% on-device · Auto-updates yt-dlp on launch</div>
+
+        <details class="arch-card">
+          <summary>
+            Other architectures &amp; SHA-256 checksums
+            <span>4 APKs · Tap to expand</span>
+          </summary>
+          <div class="arch-list">
+            <div class="arch-row">
+              <div class="arch-top">
+                <div>
+                  <div class="arch-name">arm64-v8a <span class="badge-rec">Recommended</span></div>
+                  <div class="arch-desc">Almost all Android phones from the last ~6 years · 53.0 MB</div>
+                </div>
+                <a class="btn-sm" href="https://github.com/Khandid-Purple/LiveClipper-web/releases/download/v1.2.2/LiveClipper-v1.2.2-arm64-v8a.apk">Download APK</a>
+              </div>
+              <div class="hash-row">
+                <span>SHA-256</span>
+                <span class="hash-text">9b645c13d6d995d97b11a150dbeac338d0f0f86db4a3825608dbe887378471cf</span>
+                <button class="copy-btn" data-hash="9b645c13d6d995d97b11a150dbeac338d0f0f86db4a3825608dbe887378471cf">Copy</button>
+              </div>
+            </div>
+
+            <div class="arch-row">
+              <div class="arch-top">
+                <div>
+                  <div class="arch-name">armeabi-v7a</div>
+                  <div class="arch-desc">Older or budget 32-bit Android phones · 46.7 MB</div>
+                </div>
+                <a class="btn-sm" href="https://github.com/Khandid-Purple/LiveClipper-web/releases/download/v1.2.2/LiveClipper-v1.2.2-armeabi-v7a.apk">Download APK</a>
+              </div>
+              <div class="hash-row">
+                <span>SHA-256</span>
+                <span class="hash-text">b7cb256c0d0c2c9d203c5125d7ff1edf6a144efef21c72ff9577dbe4d7706a1c</span>
+                <button class="copy-btn" data-hash="b7cb256c0d0c2c9d203c5125d7ff1edf6a144efef21c72ff9577dbe4d7706a1c">Copy</button>
+              </div>
+            </div>
+
+            <div class="arch-row">
+              <div class="arch-top">
+                <div>
+                  <div class="arch-name">x86_64</div>
+                  <div class="arch-desc">Android tablets, Chromebooks &amp; emulators · 55.9 MB</div>
+                </div>
+                <a class="btn-sm" href="https://github.com/Khandid-Purple/LiveClipper-web/releases/download/v1.2.2/LiveClipper-v1.2.2-x86_64.apk">Download APK</a>
+              </div>
+              <div class="hash-row">
+                <span>SHA-256</span>
+                <span class="hash-text">467929702be4026bf7e999d93814b92aabc4975218e903b1dff705d5606ec57a</span>
+                <button class="copy-btn" data-hash="467929702be4026bf7e999d93814b92aabc4975218e903b1dff705d5606ec57a">Copy</button>
+              </div>
+            </div>
+
+            <div class="arch-row">
+              <div class="arch-top">
+                <div>
+                  <div class="arch-name">Universal APK</div>
+                  <div class="arch-desc">Works on any Android device if you're unsure · 191.9 MB</div>
+                </div>
+                <a class="btn-sm" href="https://github.com/Khandid-Purple/LiveClipper-web/releases/download/v1.2.2/LiveClipper-v1.2.2-universal.apk">Download APK</a>
+              </div>
+              <div class="hash-row">
+                <span>SHA-256</span>
+                <span class="hash-text">0454dabfec3f54a8725f0de0662f5b387bd64c6a9bc5b3818c138889f4333b32</span>
+                <button class="copy-btn" data-hash="0454dabfec3f54a8725f0de0662f5b387bd64c6a9bc5b3818c138889f4333b32">Copy</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <h2 class="section-title">Install in 3 quick steps</h2>
+        <p class="section-sub">Google Play doesn't allow YouTube downloaders, so LiveClipper is distributed directly as a signed APK.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Download the APK</h3>
+            <p>Tap the primary <strong>arm64-v8a</strong> download button above (works on almost all modern Android phones).</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Allow install &amp; notifications</h3>
+            <p>Open the downloaded APK and enable <em>"Install unknown apps"</em> for your browser. Allow notifications so you see background progress.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Share from YouTube</h3>
+            <p>Tap <strong>Share → LiveClipper</strong> in the YouTube app (or paste any link), then choose <strong>Download</strong> or <strong>Clip</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">Free &amp; Pro</h2>
+        <p class="section-sub">Everything you need for daily clipping is free. Pro helps fund development and unlocks power-user tools.</p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="tier-head">
+              <h3>LiveClipper Free</h3>
+              <span class="tier-badge">Free forever</span>
+            </div>
+            <ul class="feat-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Full-video downloads (720p, 1080p, or Audio-only M4A)</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Range clipping with embedded player preview &amp; fine nudges</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Background download queue with live notification &amp; auto-resume</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Direct Share from the YouTube app &amp; gallery saving</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="tier-head">
+              <h3>LiveClipper Pro</h3>
+              <span class="tier-badge pro">Supporter</span>
+            </div>
+            <ul class="feat-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><strong>Best (1440p / 4K)</strong> maximum quality downloads</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><strong>One-tap Moment Markers</strong> &amp; Batch "Download all"</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Upcoming: 9:16 Shorts framing (Center crop &amp; Blur-fill)</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Upcoming: Live-chat highlight spike detection</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate">
+      <div class="container">
+        <div class="donate-box">
+          <h2>Support LiveClipper</h2>
+          <p>
+            Built independently for creators and clippers. If LiveClipper saves you hours of downloading long VODs, consider supporting its development.
+          </p>
+          <!-- PLACEHOLDER PAYSTACK LINK: replace href with your live Paystack payment page URL -->
+          <a class="btn-primary" href="https://paystack.shop/pay/liveclipper" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Support on Paystack
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      LiveClipper v1.2.2 · Built for clipping streams you have permission to use.
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.hash);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        } catch (_) {}
+      });
+    });
+  </script>
+</body>
+</html>
