@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You for Supporting LiveClipper</title>
+  <meta name="description" content="Thank you for supporting LiveClipper! Your contribution keeps LiveClipper independent, ad-free, and helps fund upcoming creator tools." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://khandid-purple.github.io/LiveClipper-web/thank-you.html" />
+  <meta property="og:title" content="Thank You for Supporting LiveClipper" />
+  <meta property="og:description" content="Your support keeps LiveClipper independent and ad-free, and helps fund upcoming creator tools like 9:16 vertical Shorts framing and Chat Highlights." />
+  <meta property="og:image" content="https://khandid-purple.github.io/LiveClipper-web/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Thank You for Supporting LiveClipper" />
+  <meta name="twitter:description" content="Your support keeps LiveClipper independent and ad-free, and helps fund upcoming creator tools like 9:16 vertical Shorts framing and Chat Highlights." />
+  <meta name="twitter:image" content="https://khandid-purple.github.io/LiveClipper-web/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%23E53935'/%3E%3Cpath fill='%23FFF' d='M47 40 L66 54 L47 68 Z'/%3E%3Cpath fill='%23FFF' d='M34 36 h8 v4 h-4 v28 h4 v4 h-8 Z'/%3E%3Cpath fill='%23FFF' d='M74 36 h-8 v4 h4 v28 h-4 v4 h8 Z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0D0F14;
+      --surface: #161922;
+      --surface-2: #1E2230;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F5F7FA;
+      --muted: #9AA3B2;
+      --accent: #E53935;
+      --accent-hover: #F04844;
+      --accent-soft: rgba(229, 57, 53, 0.16);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; width: 100%; }
+
+    /* Background Celebration Canvas */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(13, 15, 20, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--accent);
+      display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(229, 57, 53, 0.35);
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a { transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .btn-sm {
+      padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.85rem;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.18s var(--ease-out), border-color 0.18s ease;
+    }
+    .btn-sm:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    /* Main Celebration Stage */
+    main {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      padding: 64px 0 72px;
+      overflow: hidden;
+    }
+    main::before {
+      content: "";
+      position: absolute;
+      inset: -120px 50% auto;
+      transform: translateX(-50%);
+      width: min(880px, 130vw);
+      height: 520px;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(229, 57, 53, 0.2), rgba(245, 158, 11, 0.08) 42%, transparent 72%);
+      pointer-events: none;
+      animation: ambientPulse 9s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+    @keyframes ambientPulse {
+      from { opacity: 0.72; transform: translateX(-50%) scale(0.96); }
+      to   { opacity: 1;    transform: translateX(-50%) scale(1.06); }
+    }
+
+    .thank-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* Animated Checkmark Badge */
+    .badge-stage {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 26px;
+      display: grid;
+      place-items: center;
+    }
+    .badge-glow {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.34) 0%, rgba(229, 57, 53, 0.14) 48%, transparent 74%);
+      filter: blur(10px);
+      animation: glowBreath 4.2s ease-in-out infinite alternate;
+    }
+    @keyframes glowBreath {
+      from { opacity: 0.75; transform: scale(0.94); }
+      to   { opacity: 1;    transform: scale(1.08); }
+    }
+    .badge-ripple {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(34, 197, 94, 0.45);
+      opacity: 0;
+      animation: rippleOut 1.8s var(--ease-out) 0.45s forwards;
+    }
+    @keyframes rippleOut {
+      0%   { transform: scale(0.92); opacity: 0.75; }
+      100% { transform: scale(1.52); opacity: 0; }
+    }
+    .check-badge {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.2), rgba(22, 25, 34, 0.96));
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.45),
+        0 0 32px rgba(34, 197, 94, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      animation: badgePop 0.65s var(--ease-out) both;
+    }
+    @keyframes badgePop {
+      0%   { transform: scale(0.76); opacity: 0; }
+      70%  { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .check-svg {
+      width: 52px;
+      height: 52px;
+      overflow: visible;
+    }
+    .check-circle {
+      stroke: rgba(34, 197, 94, 0.35);
+      stroke-width: 2.2;
+      fill: none;
+      stroke-dasharray: 145;
+      stroke-dashoffset: 145;
+      animation: drawStroke 0.7s var(--ease-out) 0.15s forwards;
+    }
+    .check-mark {
+      stroke: var(--green);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.55));
+      animation: drawStroke 0.55s var(--ease-out) 0.42s forwards;
+    }
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Entrance Stagger */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.72s var(--ease-out) forwards;
+    }
+    .reveal.d1 { animation-delay: 0.12s; }
+    .reveal.d2 { animation-delay: 0.22s; }
+    .reveal.d3 { animation-delay: 0.32s; }
+    .reveal.d4 { animation-delay: 0.42s; }
+    .reveal.d5 { animation-delay: 0.52s; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: var(--green);
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    h1 .accent-word {
+      background: linear-gradient(120deg, #FF6B68 0%, #E53935 45%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+    .lead strong { color: var(--text); font-weight: 600; }
+
+    /* Roadmap Funding Chips */
+    .funding-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .chip-dot.amber { background: var(--amber); }
+
+    /* Highlighted Early Supporter Perk Card */
+    .perk-card {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(22, 25, 34, 0.96) 58%);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin: 0 auto 30px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
+    }
+    .perk-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 158, 11, 0.16), transparent 60%);
+      transition: opacity 0.25s ease;
+    }
+    .perk-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 158, 11, 0.52);
+    }
+    .perk-card:hover::before { opacity: 1; }
+    .perk-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .perk-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .perk-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+    .perk-card p {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.58;
+    }
+
+    /* Action Buttons */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 26px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(229, 57, 53, 0.34);
+      transition: transform 0.18s var(--ease-out), background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(229, 57, 53, 0.45);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.15s ease;
+    }
+    .back-link:hover { color: var(--text); }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 34px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links .hide-sm { display: none; }
+      main { padding: 44px 0 56px; }
+      .perk-card { padding: 18px 18px; }
+      .cta-row { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .check-circle, .check-mark { stroke-dashoffset: 0 !important; }
+      .badge-ripple { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="brand">
+        <span class="brand-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+        </span>
+        LiveClipper
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html#walkthrough" class="hide-sm">Walkthrough</a>
+        <a href="./index.html#install" class="hide-sm">Install</a>
+        <a href="./index.html#features" class="hide-sm">Features</a>
+        <a href="./index.html#contact" class="hide-sm">Contact</a>
+        <a href="./index.html" class="btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+          Get App
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="thank-wrap">
+        <div class="badge-stage" aria-hidden="true">
+          <div class="badge-glow"></div>
+          <div class="badge-ripple"></div>
+          <div class="check-badge">
+            <svg class="check-svg" viewBox="0 0 52 52">
+              <circle class="check-circle" cx="26" cy="26" r="23" />
+              <path class="check-mark" d="M15.5 26.8 L22.8 34 L36.8 19.2" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="status-pill reveal d1">
+          <span class="dot"></span>
+          Support received · Thank you!
+        </div>
+
+        <h1 class="reveal d2">You’re helping keep <span class="accent-word">LiveClipper</span> independent.</h1>
+
+        <p class="lead reveal d3">
+          Thank you so much for backing LiveClipper! Your contribution keeps the app <strong>independent and ad-free</strong>, and directly funds upcoming creator tools like <strong>9:16 vertical Shorts framing</strong> and <strong>Chat Highlights</strong>.
+        </p>
+
+        <div class="funding-chips reveal d3" aria-label="Upcoming creator tools supported">
+          <span class="chip"><span class="chip-dot"></span>9:16 Vertical Shorts Framing</span>
+          <span class="chip"><span class="chip-dot amber"></span>Chat Highlights</span>
+        </div>
+
+        <div class="perk-card spotlight reveal d4">
+          <div class="perk-head">
+            <span class="perk-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <span class="perk-title">Early Supporter Perk</span>
+          </div>
+          <p>
+            Keep your receipt email — early supporters get priority access and a thank-you perk when LiveClipper Pro launches.
+          </p>
+        </div>
+
+        <div class="cta-row reveal d5">
+          <a class="btn-primary" href="./index.html">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+            Download LiveClipper
+          </a>
+          <a class="btn-secondary" href="./index.html#contact">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Suggest a feature
+          </a>
+        </div>
+
+        <div class="reveal d5">
+          <a class="back-link" href="./index.html">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0l6 6m-6-6l6-6"/></svg>
+            Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>LiveClipper v1.2.3 · Built for clipping streams you own or have permission to edit.</div>
+    </div>
+  </footer>
+
+  <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Subtle pointer spotlight on the Early Supporter Perk card
+    document.querySelectorAll('.spotlight').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Subtle, classy 60fps floating crimson & gold celebration particles
+    if (!reducedMotion) {
+      const canvas = document.getElementById('celebration-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const palette = [
+        { r: 229, g: 57,  b: 53  }, // Crimson
+        { r: 245, g: 158, b: 11  }, // Warm Gold
+        { r: 251, g: 191, b: 36  }, // Soft Gold
+        { r: 240, g: 72,  b: 68  }, // Bright Crimson
+        { r: 34,  g: 197, b: 94  }  // Subtle Emerald accent
+      ];
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const particles = [];
+      const ambientCount = Math.min(44, Math.max(24, Math.floor(width / 32)));
+
+      function pickColor() {
+        const roll = Math.random();
+        if (roll < 0.44) return palette[0];
+        if (roll < 0.78) return palette[1];
+        if (roll < 0.90) return palette[2];
+        if (roll < 0.96) return palette[3];
+        return palette[4];
+      }
+
+      function createAmbient(randomY) {
+        const color = pickColor();
+        return {
+          kind: 'ambient',
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : height + 16 + Math.random() * 60,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -(0.22 + Math.random() * 0.45),
+          size: 1.6 + Math.random() * 2.8,
+          shape: Math.random() < 0.35 ? 'diamond' : 'circle',
+          alpha: 0.14 + Math.random() * 0.34,
+          phase: Math.random() * Math.PI * 2,
+          sway: 0.18 + Math.random() * 0.35,
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.015,
+          color
+        };
+      }
+
+      for (let i = 0; i < ambientCount; i++) {
+        particles.push(createAmbient(true));
+      }
+
+      // Gentle initial celebratory shimmer burst around the badge
+      const originX = width * 0.5;
+      const originY = Math.min(height * 0.28, 220);
+      for (let i = 0; i < 24; i++) {
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.25;
+        const speed = 1.2 + Math.random() * 2.4;
+        particles.push({
+          kind: 'burst',
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.6,
+          size: 2.2 + Math.random() * 2.4,
+          shape: i % 2 === 0 ? 'diamond' : 'circle',
+          alpha: 0.75,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.007,
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.06,
+          color: pickColor()
+        });
+      }
+
+      function drawParticle(p, a) {
+        const { r, g, b } = p.color;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a})`;
+        if (p.shape === 'diamond') {
+          const s = p.size;
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 1.25);
+          ctx.lineTo(s * 0.9, 0);
+          ctx.lineTo(0, s * 1.25);
+          ctx.lineTo(-s * 0.9, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      let t = 0;
+      let rafId = null;
+
+      function frame() {
+        t += 0.016;
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          if (p.kind === 'burst') {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.975;
+            p.vy = p.vy * 0.975 + 0.025;
+            p.rot += p.vrot;
+            p.life -= p.decay;
+            if (p.life <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            drawParticle(p, p.alpha * p.life);
+          } else {
+            p.x += p.vx + Math.sin(t * 0.9 + p.phase) * p.sway * 0.35;
+            p.y += p.vy;
+            p.rot += p.vrot;
+
+            // Gentle twinkle
+            const twinkle = 0.72 + 0.28 * Math.sin(t * 1.8 + p.phase);
+            // Soft fade near top & bottom edges
+            const edgeFade = Math.min(1, Math.min(p.y / 90, (height - p.y + 40) / 90));
+            const alpha = Math.max(0, p.alpha * twinkle * edgeFade);
+
+            drawParticle(p, alpha);
+
+            if (p.y < -20 || p.x < -30 || p.x > width + 30) {
+              particles[i] = createAmbient(false);
+            }
+          }
+        }
+
+        rafId = requestAnimationFrame(frame);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && !rafId) {
+          rafId = requestAnimationFrame(frame);
+        }
+      });
+
+      rafId = requestAnimationFrame(frame);
+    }
+  </script>
+</body>
+</html>
