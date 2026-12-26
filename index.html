@@ -514,7 +514,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="pill hero-fade d1"><span class="dot"></span> v1.3.1 · Signed Android APK · Direct Release</div>
+        <div class="pill hero-fade d1"><span class="dot"></span> v1.3.1 · Signed Android APK · Direct Release<span id="dl-pill-count" style="display:none"></span></div>
         <h1>
           <span class="mask-line"><span>Clip highlights from long</span></span>
           <span class="mask-line l2"><span>live streams, right on Android.</span></span>
@@ -1163,6 +1163,38 @@
         submitBtn.textContent = origText;
       }
     });
+    // 6. Live GitHub Release download pill (shown automatically once adjusted total >= 50)
+    (async function initDownloadPill() {
+      const THRESHOLD = 50;
+      const CACHE_KEY = 'lc_gh_dl_v1';
+      const CACHE_TTL = 15 * 60 * 1000;
+      const el = document.getElementById('dl-pill-count');
+      if (!el) return;
+
+      function show(total) {
+        if (total >= THRESHOLD) {
+          el.textContent = ` · ${total.toLocaleString()}+ Downloads`;
+          el.style.display = 'inline';
+        }
+      }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (cached && (Date.now() - cached.ts) < CACHE_TTL) {
+          show(cached.total);
+          return;
+        }
+        const res = await fetch('https://api.github.com/repos/Khandid-Purple/LiveClipper-web/releases');
+        if (!res.ok) return;
+        const rels = await res.json();
+        const total = rels.reduce((sum, rel) => {
+          const apks = (rel.assets || []).filter(a => a.name.endsWith('.apk'));
+          return sum + apks.reduce((s, a) => s + Math.max(0, (a.download_count || 0) - 1), 0);
+        }, 0);
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), total }));
+        show(total);
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>

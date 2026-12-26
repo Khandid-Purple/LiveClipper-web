@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>LiveClipper — Download Stats</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23E53935'/%3E%3Cpath fill='%23FFF' d='M28 20 L44 32 L28 44 Z'/%3E%3Cpath fill='%23FFF' d='M13 15 h9 v4.5 h-4.5 v25 h4.5 v4.5 h-9 Z'/%3E%3Cpath fill='%23FFF' d='M51 15 h-9 v4.5 h4.5 v25 h-4.5 v4.5 h9 Z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0D0F14;
+      --surface: #161922;
+      --surface-2: #1E2230;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F5F7FA;
+      --muted: #9AA3B2;
+      --accent: #E53935;
+      --accent-soft: rgba(229, 57, 53, 0.16);
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #F59E0B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: clip; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(13, 15, 20, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.02rem; }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 9px; background: var(--accent);
+      display: grid; place-items: center;
+    }
+    .btn-sm {
+      padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.82rem;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    }
+    .btn-sm:hover { border-color: var(--accent); }
+
+    main { padding: 36px 0 60px; }
+    .head-row {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 14px; margin-bottom: 24px;
+    }
+    h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.025em; }
+    .sub { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .toggle-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); cursor: pointer; user-select: none;
+    }
+    .toggle-pill input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px;
+    }
+    .stat-label { font-size: 0.76rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stat-val { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px; }
+    .stat-val.accent { color: var(--accent); }
+    .stat-note { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+
+    .release-list { display: grid; gap: 14px; }
+    .rel-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px 20px; display: grid; gap: 12px;
+    }
+    .rel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .rel-tag { font-weight: 800; font-size: 1.05rem; display: inline-flex; align-items: center; gap: 8px; }
+    .tag-latest {
+      font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--green-soft); color: var(--green);
+    }
+    .rel-meta { font-size: 0.8rem; color: var(--muted); }
+    .asset-rows { display: grid; gap: 9px; }
+    .asset-row { display: grid; gap: 4px; }
+    .asset-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.82rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .asset-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .asset-count { font-weight: 700; flex-shrink: 0; }
+    .bar-track { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.35s ease; }
+
+    .status-msg {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+    .status-msg.err { border-color: rgba(229, 57, 53, 0.4); color: #ff8a88; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="#fff"><path d="M28 20 L44 32 L28 44 Z"/><path d="M13 15 h9 v4.5 h-4.5 v25 h4.5 v4.5 h-9 Z"/><path d="M51 15 h-9 v4.5 h4.5 v25 h-4.5 v4.5 h9 Z"/></svg>
+        </span>
+        LiveClipper Stats
+      </a>
+      <a href="./index.html" class="btn-sm">Back to Site</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="head-row">
+        <div>
+          <h1>Release Download Feed</h1>
+          <div id="updated-at" class="sub">Loading from GitHub Releases…</div>
+        </div>
+        <div class="controls">
+          <label class="toggle-pill">
+            <input id="strip-bots" type="checkbox" checked />
+            Filter bot baseline (−1 per APK)
+          </label>
+          <button id="refresh-btn" class="btn-sm" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Downloads</div>
+          <div id="stat-total" class="stat-val accent">—</div>
+          <div id="stat-pill-note" class="stat-note">Homepage pill shows at 50+</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Latest Release</div>
+          <div id="stat-latest" class="stat-val">—</div>
+          <div id="stat-latest-tag" class="stat-note">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">arm64-v8a Total</div>
+          <div id="stat-arm64" class="stat-val">—</div>
+          <div class="stat-note">Primary modern phone APK</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Published Releases</div>
+          <div id="stat-rels" class="stat-val">—</div>
+          <div class="stat-note">Signed GitHub releases</div>
+        </div>
+      </div>
+
+      <div id="releases" class="release-list">
+        <div class="status-msg">Fetching live release counts…</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const API_URL = 'https://api.github.com/repos/Khandid-Purple/LiveClipper-web/releases';
+    const stripToggle = document.getElementById('strip-bots');
+    const refreshBtn = document.getElementById('refresh-btn');
+    const updatedEl = document.getElementById('updated-at');
+    const releasesEl = document.getElementById('releases');
+    let cachedReleases = null;
+
+    function adj(count) {
+      return stripToggle.checked ? Math.max(0, count - 1) : count;
+    }
+
+    function render() {
+      if (!cachedReleases) return;
+      let totalAll = 0;
+      let totalArm64 = 0;
+      let latestTotal = 0;
+      let latestTag = '—';
+
+      const cards = cachedReleases.map((rel, idx) => {
+        const apks = (rel.assets || []).filter(a => a.name.endsWith('.apk'));
+        const relTotal = apks.reduce((s, a) => s + adj(a.download_count), 0);
+        const maxAsset = Math.max(1, ...apks.map(a => adj(a.download_count)));
+        totalAll += relTotal;
+        apks.forEach(a => {
+          if (a.name.includes('arm64-v8a')) totalArm64 += adj(a.download_count);
+        });
+        if (idx === 0) {
+          latestTotal = relTotal;
+          latestTag = rel.tag_name;
+        }
+        const dateStr = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+        const rows = apks.map(a => {
+          const c = adj(a.download_count);
+          const pct = Math.round((c / maxAsset) * 100);
+          return `
+            <div class="asset-row">
+              <div class="asset-top">
+                <span class="asset-name">${a.name}</span>
+                <span class="asset-count">${c}</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>`;
+        }).join('');
+        return `
+          <div class="rel-card">
+            <div class="rel-head">
+              <div class="rel-tag">
+                ${rel.tag_name}
+                ${idx === 0 ? '<span class="tag-latest">Latest</span>' : ''}
+              </div>
+              <div class="rel-meta">${dateStr} · <strong>${relTotal}</strong> downloads</div>
+            </div>
+            <div class="asset-rows">${rows}</div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('stat-total').textContent = totalAll.toLocaleString();
+      document.getElementById('stat-pill-note').textContent = totalAll >= 50
+        ? 'Homepage pill is LIVE'
+        : `${50 - totalAll} more until homepage pill shows`;
+      document.getElementById('stat-latest').textContent = latestTotal.toLocaleString();
+      document.getElementById('stat-latest-tag').textContent = latestTag;
+      document.getElementById('stat-arm64').textContent = totalArm64.toLocaleString();
+      document.getElementById('stat-rels').textContent = cachedReleases.length;
+      releasesEl.innerHTML = cards || '<div class="status-msg">No releases found.</div>';
+    }
+
+    async function load(force) {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = 'Refreshing…';
+      try {
+        const res = await fetch(API_URL, { cache: force ? 'no-store' : 'default' });
+        if (!res.ok) throw new Error(`GitHub API returned ${res.status}`);
+        cachedReleases = await res.json();
+        updatedEl.textContent = `Live from GitHub · Updated ${new Date().toLocaleTimeString()}`;
+        render();
+      } catch (err) {
+        releasesEl.innerHTML = `<div class="status-msg err">Could not load stats: ${err.message}</div>`;
+      } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = 'Refresh';
+      }
+    }
+
+    stripToggle.addEventListener('change', render);
+    refreshBtn.addEventListener('click', () => load(true));
+    load(false);
+  </script>
+</body>
+</html>
